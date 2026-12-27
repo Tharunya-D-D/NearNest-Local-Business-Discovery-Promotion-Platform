@@ -5,9 +5,14 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
-  const base =
-    process.env.VITE_BASE_PATH ||
-    (process.env.GITHUB_ACTIONS === 'true' ? './' : '/');
+  const rawBase = String(process.env.VITE_BASE_PATH || '').trim();
+  const isValidBase =
+    rawBase === './' || (rawBase.startsWith('/') && !rawBase.startsWith('//'));
+  const base = isValidBase
+    ? rawBase
+    : process.env.GITHUB_ACTIONS === 'true'
+    ? './'
+    : '/';
   return {
     base,
     plugins: [

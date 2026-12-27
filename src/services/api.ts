@@ -72,9 +72,16 @@ export function getAuthToken(): string | null {
   return inMemoryToken;
 }
 
-const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || '')
+const rawApiBase = String(import.meta.env.VITE_API_BASE_URL || '')
   .trim()
   .replace(/\/+$/, '');
+const supaBaseUrl = String(import.meta.env.VITE_SUPABASE_URL || '')
+  .trim()
+  .replace(/\/+$/, '');
+const API_BASE_URL =
+  /^https?:\/\/[^/\s]+/i.test(rawApiBase) && rawApiBase !== supaBaseUrl
+    ? rawApiBase
+    : '';
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
