@@ -60,6 +60,7 @@ import type {
   VendorSalesOverview,
   VerificationHistoryEntry,
 } from '../types';
+import { hasStaticSupabaseFallback, staticSupabaseApi } from './staticSupabaseFallback';
 
 // Session token kept strictly in JS memory (never localStorage/sessionStorage)
 let inMemoryToken: string | null = null;
@@ -87,8 +88,40 @@ export function isCrossOriginApi(): boolean {
   return Boolean(API_BASE_URL);
 }
 
+function isStaticHostWithoutApi(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    window.location.hostname.endsWith('.github.io') &&
+    !API_BASE_URL
+  );
+}
+
+class StaticHostApiError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'StaticHostApiError';
+  }
+}
+
 export function resolveApiUrl(path: string): string {
   return API_BASE_URL && path.startsWith('/api') ? `${API_BASE_URL}${path}` : path;
+}
+
+async function withStaticFallback<T>(
+  apiCall: () => Promise<T>,
+  fallback: () => Promise<T>
+): Promise<T> {
+  if (isStaticHostWithoutApi() && hasStaticSupabaseFallback()) {
+    return fallback();
+  }
+  try {
+    return await apiCall();
+  } catch (err) {
+    if (err instanceof StaticHostApiError && hasStaticSupabaseFallback()) {
+      return fallback();
+    }
+    throw err;
+  }
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -124,11 +157,11 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     };
   }
 
+  if (isHtmlResponse && path.startsWith('/api')) {
+    throw new StaticHostApiError(data.error);
+  }
   if (!res.ok) {
     throw new Error(data?.error || `Request failed (${res.status})`);
-  }
-  if (isHtmlResponse && path.startsWith('/api')) {
-    throw new Error(data.error);
   }
   return data as T;
 }
@@ -141,7 +174,10 @@ export const api = {
     favorites?: string[];
     adminSetupRequired: boolean;
   }> {
-    return request('/api/auth/me');
+    return withStaticFallback(
+      () => request('/api/auth/me'),
+      async () => ({ user: null, profile: null, favorites: [], adminSetupRequired: false })
+    );
   },
 
   bootstrapAdmin(payload: { name: string; email: string; password: string }): Promise<{
@@ -278,11 +314,17 @@ export const api = {
 
   // Public discovery
   getCategories(): Promise<{ categories: ShopCategory[] }> {
-    return request('/api/categories');
+    return withStaticFallback(
+      () => request('/api/categories'),
+      () => staticSupabaseApi.getCategories()
+    );
   },
 
   getLocationOptions(): Promise<LocationOptions> {
-    return request('/api/locations/options');
+    return withStaticFallback(
+      () => request('/api/locations/options'),
+      () => staticSupabaseApi.getLocationOptions()
+    );
   },
 
   searchShops(
@@ -303,11 +345,17 @@ export const api = {
     if (filters.page) params.set('page', String(filters.page));
     if (filters.pageSize) params.set('pageSize', String(filters.pageSize));
     const qs = params.toString();
-    return request(`/api/shops${qs ? `?${qs}` : ''}`);
+    return withStaticFallback(
+      () => request(`/api/shops${qs ? `?${qs}` : ''}`),
+      () => staticSupabaseApi.searchShops(filters)
+    );
   },
 
   getShopById(id: string): Promise<{ shop: Shop }> {
-    return request(`/api/shops/${encodeURIComponent(id)}`);
+    return withStaticFallback(
+      () => request(`/api/shops/${encodeURIComponent(id)}`),
+      () => staticSupabaseApi.getShopById(id)
+    );
   },
 
   getSearchSuggestions(
@@ -319,7 +367,10 @@ export const api = {
     sp.set('q', q);
     if (city?.trim()) sp.set('city', city.trim());
     sp.set('limit', String(limit));
-    return request(`/api/search/suggestions?${sp.toString()}`);
+    return withStaticFallback(
+      () => request(`/api/search/suggestions?${sp.toString()}`),
+      () => staticSupabaseApi.getSearchSuggestions(q, city, limit)
+    );
   },
 
   searchNearby(params: {
@@ -356,15 +407,24 @@ export const api = {
     if (params.limit) sp.set('limit', String(params.limit));
     if (params.saveHistory === false) sp.set('saveHistory', '0');
     const qs = sp.toString();
-    return request(`/api/search/nearby${qs ? `?${qs}` : ''}`);
+    return withStaticFallback(
+      () => request(`/api/search/nearby${qs ? `?${qs}` : ''}`),
+      () => staticSupabaseApi.searchNearby(params)
+    );
   },
 
   getShopReviews(id: string): Promise<{ reviews: ReviewItem[] }> {
-    return request(`/api/shops/${encodeURIComponent(id)}/reviews`);
+    return withStaticFallback(
+      () => request(`/api/shops/${encodeURIComponent(id)}/reviews`),
+      () => staticSupabaseApi.getShopReviews(id)
+    );
   },
 
   getActiveOffers(): Promise<{ offers: OfferItem[] }> {
-    return request('/api/offers');
+    return withStaticFallback(
+      () => request('/api/offers'),
+      () => staticSupabaseApi.getActiveOffers()
+    );
   },
 
   submitEnquiry(payload: {
@@ -891,7 +951,10 @@ export const api = {
     if (params?.city?.trim()) sp.set('city', params.city.trim());
     if (params?.limit) sp.set('limit', String(params.limit));
     const qs = sp.toString();
-    return request(`/api/promotions${qs ? `?${qs}` : ''}`);
+    return withStaticFallback(
+      () => request(`/api/promotions${qs ? `?${qs}` : ''}`),
+      () => staticSupabaseApi.listPublicPromotions()
+    );
   },
 
   getNearbyOffersFeed(params?: {
@@ -918,7 +981,10 @@ export const api = {
     if (params?.includeExpired) sp.set('includeExpired', 'true');
     if (params?.limit) sp.set('limit', String(params.limit));
     const qs = sp.toString();
-    return request(`/api/nearby-feed${qs ? `?${qs}` : ''}`);
+    return withStaticFallback(
+      () => request(`/api/nearby-feed${qs ? `?${qs}` : ''}`),
+      () => staticSupabaseApi.getNearbyOffersFeed()
+    );
   },
 
   trackPromotionEvent(
@@ -1495,7 +1561,10 @@ export const api = {
     generatedAt: string;
   }> {
     const qs = encodeURIComponent(shopIds.join(','));
-    return request(`/api/followed-feed?shopIds=${qs}`);
+    return withStaticFallback(
+      () => request(`/api/followed-feed?shopIds=${qs}`),
+      async () => ({ items: [], shopCount: 0, generatedAt: new Date().toISOString() })
+    );
   },
 
   getVendorChartAnalytics(shopId: string): Promise<{

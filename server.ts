@@ -437,6 +437,43 @@ async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
 
+  const extraAllowedOrigins = new Set(
+    String(process.env.ALLOWED_ORIGINS || '')
+      .split(',')
+      .map((s) => s.trim().replace(/\/+$/, ''))
+      .filter(Boolean)
+  );
+  app.use('/api', (req, res, next) => {
+    const origin = String(req.headers.origin || '').trim().replace(/\/+$/, '');
+    let allowed = false;
+    if (origin) {
+      if (extraAllowedOrigins.has(origin)) {
+        allowed = true;
+      } else {
+        try {
+          const parsed = new URL(origin);
+          if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.github.io')) {
+            allowed = true;
+          }
+        } catch {
+          allowed = false;
+        }
+      }
+    }
+    if (allowed && origin) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+    }
+    if (req.method === 'OPTIONS') {
+      res.status(allowed ? 204 : 403).end();
+      return;
+    }
+    next();
+  });
+
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true }));
   app.use(attachSession);
