@@ -1,0 +1,6 @@
+{
+  "name": "NearNest",
+  "description": "Discover trusted neighborhood shops and independent local services, view products, claim local offers, and message business owners directly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard — Vendor | NearNest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="25dac5855e1152b7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#003825',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6F3800',
+        'light-primary': '#00355F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C81',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BEFFDC',
+        'light-on-secondary-container': '#003825',
+        'light-tertiary': '#532800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE3',
+        'light-on-tertiary-container': '#4E2600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E7FF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F8FC',
+        'light-surface-container': '#EEF2FA',
+        'light-surface-container-high': '#E4EAF5',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#E8EDF5',
+        'light-on-surface-variant': '#42474F',
+        'light-outline': '#727780',
+        'light-outline-variant': '#D5DBE6',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#A0C9FF',
+        'dark-primary': '#A0C9FF',
+        'dark-on-primary': '#00325A',
+        'dark-primary-container': '#0F4C81',
+        'dark-on-primary-container': '#D2E4FF',
+        'dark-secondary': '#68DBA9',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#005137',
+        'dark-on-secondary-container': '#BEFFDC',
+        'dark-tertiary': '#FFB780',
+        'dark-on-tertiary': '#4E2600',
+        'dark-tertiary-container': '#6F3800',
+        'dark-on-tertiary-container': '#FFDCC4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#42474F',
+        'dark-on-surface-variant': '#C2C7D1',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#42474F',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#2D6197',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Vendor Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface border-b lg:border-b-0 lg:border-r border-light-outline-variant lg:min-h-screen flex flex-col justify-between">
+      <div>
+        <div class="h-16 px-5 border-b border-light-outline-variant flex items-center justify-between">
+          <a href="../home/HomePage.html" class="flex items-center gap-2.5 text-light-primary">
+            <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">NearNest</span>
+          </a>
+          <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">Vendor</span>
+        </div>
+
+        <div class="p-4 border-b border-light-outline-variant">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline uppercase tracking-wider mb-1">Active Business</p>
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Oakwood Artisan Bakery</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">Verified listing</p>
+        </div>
+
+        <nav aria-label="Vendor Navigation" class="p-3 flex lg:flex-col gap-1 overflow-x-auto">
+          <a href="../vendor-dashboard/VendorDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">store</span>
+            <span data-design-text-token="label-lg">Business Profile</span>
+          </a>
+          <a href="../vendor-products/VendorProducts.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Products &amp; Services</span>
+          </a>
+          <a href="../vendor-offers/VendorOffers.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_offer</span>
+            <span data-design-text-token="label-lg">Offers &amp; Promotions</span>
+          </a>
+          <a href="../vendor-enquiries/VendorEnquiries.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg shrink-0 transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-lg">Customer Enquiries</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="../vendor-analytics/VendorAnalytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-1 p-3 border-t border-light-outline-variant">
+        <a href="../business-details/BusinessDetails.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-primary hover:bg-light-surface-container-low font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <span>View public listing</span>
+        </a>
+        <a href="../vendor-login/VendorLogin.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Sign out</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col">
+      <header class="h-16 bg-light-surface border-b border-light-outline-variant px-6 flex items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Vendor analytics</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Sample data preview</span>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZcwphBst9T-kImOOSpVSdm6NABJfAkugMxzArDAeWTz3_bVMRKgwmNEoDdpqONGNRoXkYU0uqtk4MXauRFrZBXpQTE0PdlgA_d06kLcuJiE1kZPEywSUHLjcKk-9GybEvK8evI_eoNmZSv9_GSJGBnJGHd7viC43fC2mCAoPrEoAPt2w42KjmM134Me6Xju1qdafoKyEbEK5JVoxJ1npg5BRnhPkEBhI_USLfyGFfETJJu6sE" alt="Marcus Vance" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="aee7041e4d5a2b8d===../../images/avatar_vendor.jpg">
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-6xl w-full mx-auto flex flex-col gap-6">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-5">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Profile views (30d)</p>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums mt-1">3,482</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary mt-1">+14.2% vs prior period (sample)</p>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-5">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer enquiries</p>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">118</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary mt-1">+9.6% vs prior period (sample)</p>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-5">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Offer code clicks</p>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">264</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-1">OAKWOOD25 top offer</p>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-5">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Saved to favourites</p>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums mt-1">419</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant mt-1">Local neighbors</p>
+          </div>
+        </div>
+
+        <!-- Views & Enquiries Visual Chart -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Weekly profile views vs. enquiries</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Illustrative sample data for visual layout</p>
+            </div>
+            <div class="flex items-center gap-4 font-label text-label-sm">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-light-primary"></span> Views</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-light-secondary"></span> Enquiries</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-3 items-end h-52 pt-4 border-b border-light-outline-variant pb-2">
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-1 h-40">
+                <div class="w-4 bg-light-primary rounded-t" style="height: 55%"></div>
+                <div class="w-4 bg-light-secondary rounded-t" style="height: 22%"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Mon</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-1 h-40">
+                <div class="w-4 bg-light-primary rounded-t" style="height: 68%"></div>
+                <div class="w-4 bg-light-secondary rounded-t" style="height: 30%"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Tue</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-1 h-40">
+                <div class="w-4 bg-light-primary rounded-t" style="height: 74%"></div>
+                <div class="w-4 bg-light-secondary rounded-t" style="height: 35%"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Wed</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-1 h-40">
+                <div class="w-4 bg-light-primary rounded-t" style="height: 82%"></div>
+                <div class="w-4 bg-light-secondary rounded-t" style="height: 44%"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Thu</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-1 h-40">
+                <div class="w-4 bg-light-primary rounded-t" style="height: 94%"></div>
+                <div class="w-4 bg-light-secondary rounded-t" style="height: 52%"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Fri</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-1 h-40">
+                <div class="w-4 bg-light-primary rounded-t" style="height: 100%"></div>
+                <div class="w-4 bg-light-secondary rounded-t" style="height: 60%"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Sat</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-1 h-40">
+                <div class="w-4 bg-light-primary rounded-t" style="height: 78%"></div>
+                <div class="w-4 bg-light-secondary rounded-t" style="height: 38%"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Sun</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Popular Products Table -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="p-5 border-b border-light-outline-variant">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Popular products &amp; services</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Product / Service</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Item Views</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Enquiries</th>
+                  <th scope="col" class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Enquiry Rate</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-5 py-3.5 font-title text-title-sm text-light-on-surface">Country Sourdough Loaf (900g)</td>
+                  <td class="px-5 py-3.5 font-body text-body-md tabular-nums">1,284</td>
+                  <td class="px-5 py-3.5 font-body text-body-md tabular-nums">48</td>
+                  <td class="px-5 py-3.5 font-label text-label-md text-light-secondary tabular-nums">3.7%</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-title text-title-sm text-light-on-surface">Morning Pastry Assortment (Box of 12)</td>
+                  <td class="px-5 py-3.5 font-body text-body-md tabular-nums">910</td>
+                  <td class="px-5 py-3.5 font-body text-body-md tabular-nums">39</td>
+                  <td class="px-5 py-3.5 font-label text-label-md text-light-secondary tabular-nums">4.3%</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-title text-title-sm text-light-on-surface">Custom Celebration Cake Consultation</td>
+                  <td class="px-5 py-3.5 font-body text-body-md tabular-nums">642</td>
+                  <td class="px-5 py-3.5 font-body text-body-md tabular-nums">31</td>
+                  <td class="px-5 py-3.5 font-label text-label-md text-light-secondary tabular-nums">4.8%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

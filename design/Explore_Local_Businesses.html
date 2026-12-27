@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Local Businesses — NearNest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="25dac5855e1152b7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#003825',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6F3800',
+        'light-primary': '#00355F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C81',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BEFFDC',
+        'light-on-secondary-container': '#003825',
+        'light-tertiary': '#532800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE3',
+        'light-on-tertiary-container': '#4E2600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E7FF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F8FC',
+        'light-surface-container': '#EEF2FA',
+        'light-surface-container-high': '#E4EAF5',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#E8EDF5',
+        'light-on-surface-variant': '#42474F',
+        'light-outline': '#727780',
+        'light-outline-variant': '#D5DBE6',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#A0C9FF',
+        'dark-primary': '#A0C9FF',
+        'dark-on-primary': '#00325A',
+        'dark-primary-container': '#0F4C81',
+        'dark-on-primary-container': '#D2E4FF',
+        'dark-secondary': '#68DBA9',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#005137',
+        'dark-on-secondary-container': '#BEFFDC',
+        'dark-tertiary': '#FFB780',
+        'dark-on-tertiary': '#4E2600',
+        'dark-tertiary-container': '#6F3800',
+        'dark-on-tertiary-container': '#FFDCC4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#42474F',
+        'dark-on-surface-variant': '#C2C7D1',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#42474F',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#2D6197',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Shared Public Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="../home/HomePage.html" class="flex items-center gap-2.5 text-light-primary">
+            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tracking-tight">NearNest</span>
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+            <a href="../home/HomePage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-5 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Home</span>
+            </a>
+            <a href="../explore/ExploreBusinesses.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">
+              <span data-design-text-token="label-lg">Explore</span>
+            </a>
+            <a href="../customer-profile/CustomerProfile.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-5 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Favourites</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="../vendor-login/VendorLogin.html" class="hidden sm:inline-flex items-center px-3 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Vendor portal</span>
+          </a>
+          <a href="../customer-login/CustomerLogin.html" class="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-lg text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Sign in</span>
+          </a>
+          <a href="../vendor-register/VendorRegister.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">List your business</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface-container-low">
+      <!-- Top Search & Summary Strip -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-6">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Explore local businesses</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Showing 6 verified neighborhood shops in Maple District</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Sort by</span>
+                <select class="rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <option>Nearest first</option>
+                  <option>Highest rated</option>
+                  <option>Active offers</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <label class="md:col-span-6 relative flex items-center">
+              <span class="material-symbols-outlined text-title-md text-light-outline absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+              <input id="explore-search" type="search" placeholder="Filter by shop name, product, or service..." class="w-full rounded border border-light-outline-variant bg-light-surface pl-10 pr-4 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+            <label class="md:col-span-4 relative flex items-center">
+              <span class="material-symbols-outlined text-title-md text-light-secondary absolute left-3.5 pointer-events-none" aria-hidden="true">location_on</span>
+              <input type="text" value="Maple District, Portland" class="w-full rounded border border-light-outline-variant bg-light-surface pl-10 pr-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+            <button type="button" onclick="filterExplore()" class="md:col-span-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Apply</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters Sidebar + Results Grid -->
+      <section class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <aside class="lg:col-span-3 bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Filters</h2>
+            <button type="button" onclick="resetFilters()" class="font-label text-label-md text-light-primary hover:underline cursor-pointer">Reset</button>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Category</h3>
+            <label class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface cursor-pointer">
+              <input type="radio" name="cat" value="all" checked onchange="filterExplore()" class="text-light-primary focus:ring-light-primary">
+              <span>All categories</span>
+            </label>
+            <label class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface cursor-pointer">
+              <input type="radio" name="cat" value="Bakery" onchange="filterExplore()" class="text-light-primary focus:ring-light-primary">
+              <span>Bakeries &amp; Cafes</span>
+            </label>
+            <label class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface cursor-pointer">
+              <input type="radio" name="cat" value="Florist" onchange="filterExplore()" class="text-light-primary focus:ring-light-primary">
+              <span>Florists &amp; Plants</span>
+            </label>
+            <label class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface cursor-pointer">
+              <input type="radio" name="cat" value="Repairs" onchange="filterExplore()" class="text-light-primary focus:ring-light-primary">
+              <span>Cycle &amp; Repairs</span>
+            </label>
+            <label class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface cursor-pointer">
+              <input type="radio" name="cat" value="Studio" onchange="filterExplore()" class="text-light-primary focus:ring-light-primary">
+              <span>Artisan Studios</span>
+            </label>
+            <label class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface cursor-pointer">
+              <input type="radio" name="cat" value="Bookshop" onchange="filterExplore()" class="text-light-primary focus:ring-light-primary">
+              <span>Bookshops</span>
+            </label>
+          </div>
+
+          <div class="border-t border-light-outline-variant pt-5 flex flex-col gap-2.5">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Availability &amp; Perks</h3>
+            <label class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface cursor-pointer">
+              <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span>Open now</span>
+            </label>
+            <label class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface cursor-pointer">
+              <input type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span>Has active special offer</span>
+            </label>
+            <label class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface cursor-pointer">
+              <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span>Verified local vendor</span>
+            </label>
+          </div>
+
+          <div class="border-t border-light-outline-variant pt-5 flex flex-col gap-2.5">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Distance</h3>
+            <select class="rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option>Within 2 miles</option>
+              <option>Within 5 miles</option>
+              <option>Within 10 miles</option>
+            </select>
+          </div>
+        </aside>
+
+        <div id="business-grid" class="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
+          <!-- Business 1 -->
+          <article data-category="Bakery" class="business-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden hover:border-light-primary hover:shadow-md transition-colors duration-state-change flex flex-col h-full">
+            <div class="relative h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4lbl9LLcCR6NUPf5VxJasxNKp4prATRPAVd43drWXRek1-5EqeCKvB-P_PUJ1bmVNePL5j8wdjgKROv2jo3J2-V4KT0Zkjdajv6MsC52XDuZfEakQV1Fpz3m_tKVF461w2YbaXZPyiyEYsq8Dpj0Ppibb5G8xkfI2XjFR1Y08HhOgS0LbyU4h7FhJ6zthqZ_tLCDnDHokzllVdWdqr6wcDfXbF25xwssRPNWAu9rR9BBPwQY" alt="Oakwood Artisan Bakery" class="w-full h-full object-cover" data-stitch-original-src="69091df3831fe14e===../../images/bakery_hero.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">25% Off Offer</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Oakwood Artisan Bakery</h2>
+                  <span class="inline-flex items-center gap-0.5 text-light-secondary font-label text-label-md shrink-0">
+                    <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="tabular-nums">4.9</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mb-2">Bakery &amp; Cafe · 0.4 mi · Open now</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sourdough loaves, morning pastries, and custom celebration cakes.</p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <a href="../business-details/BusinessDetails.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+                  <span data-design-text-token="label-md">View details</span>
+                </a>
+                <a href="../business-details/BusinessDetails.html#enquiry" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Enquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Business 2 -->
+          <article data-category="Florist" class="business-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden hover:border-light-primary hover:shadow-md transition-colors duration-state-change flex flex-col h-full">
+            <div class="relative h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxyvujXqZ31Hq24SYW98JBbWUCAutwrpJlnS4CoTMP8umrYDPwkFcLU9eq1aA7Zf0Dn7Cmp46RokG3G2uxSi-aRjrTXsjK4H3jzrFXmWXjaLgNCRq5v0pheYs1stqj8VV3qEV7YKt6x_Avyj1LV72IeBFmr4UAKe75rJMHxQ038QPID0oT3E4AER-l971oZCyN_hLm74Orycpz75OekPiAX4M8Rgoye9GdV0KK-hvxr_Nh2kY" alt="Greenleaf Florist" class="w-full h-full object-cover" data-stitch-original-src="4e145fb2d0588f7e===../../images/florist_shop.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Free Gift Offer</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Greenleaf Florist</h2>
+                  <span class="inline-flex items-center gap-0.5 text-light-secondary font-label text-label-md shrink-0">
+                    <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="tabular-nums">4.8</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mb-2">Florist · 0.7 mi · Open now</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Seasonal bouquets, indoor botanicals, and event floral styling.</p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <a href="../business-details/BusinessDetails.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+                  <span data-design-text-token="label-md">View details</span>
+                </a>
+                <a href="../business-details/BusinessDetails.html#enquiry" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Enquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Business 3 -->
+          <article data-category="Repairs" class="business-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden hover:border-light-primary hover:shadow-md transition-colors duration-state-change flex flex-col h-full">
+            <div class="relative h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCN9s1HuhH9C9nsQn3Mr0OynVtaIrkO-kt5RQa2c0LJDTxITEvkzFshJsdjBxTQ38WQxmZGabnp_MfcCL5vuB158Sfdoa0F7ZJ5Crvj7hRibVkcWIsLi4G4_N5cEhomsx2fEO-3F8_QNbeUzpv7lmc8W9t9XJUpLKZXAwnsuG8t578dBstR_9uPLbI2N6rt3xcHj1iOyUQh80C5xh3SYDDgrpiGjV84IrbdmLuJ9hRYujGHlIg8XVEd" alt="Harbor Cycle Works" class="w-full h-full object-cover" data-stitch-original-src="d946c609145b4b6a===../../images/cycle_workshop.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm">Verified</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Harbor Cycle Works</h2>
+                  <span class="inline-flex items-center gap-0.5 text-light-secondary font-label text-label-md shrink-0">
+                    <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="tabular-nums">4.9</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mb-2">Bike Repair · 1.1 mi · Open now</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Full bicycle servicing, commuter gear, and frame diagnostics.</p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <a href="../business-details/BusinessDetails.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+                  <span data-design-text-token="label-md">View details</span>
+                </a>
+                <a href="../business-details/BusinessDetails.html#enquiry" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Enquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Business 4 -->
+          <article data-category="Bakery" class="business-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden hover:border-light-primary hover:shadow-md transition-colors duration-state-change flex flex-col h-full">
+            <div class="relative h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWfqeyYSrTCtgL6SXg2DkR6HTj7d2SirjDoQqY1zN2glORw0tDT6V73x3xgAATEoxBA94KMXzO2NZ6TX3HWAPuAQy9tJnsraPPPLcE01q-ZjVBD2wMPunn99XPQBAGpmPOIbYmzJgQSTQn3hWvBo8e5vcusJPYBgVr3mongnR3vPPoGl8qv0IW2DE0iUIPrcw4catxsYXggIBxNUOo-NHd9EnSR4JCMvgTNANH5oHTn3KmYvmeEQd9_Q" alt="Northside Roasters" class="w-full h-full object-cover" data-stitch-original-src="10a861f66d5dbd86===../../images/coffee_roastery.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm">Verified</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Northside Roasters</h2>
+                  <span class="inline-flex items-center gap-0.5 text-light-secondary font-label text-label-md shrink-0">
+                    <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="tabular-nums">4.8</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mb-2">Coffee Bar · 1.2 mi · Open now</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Small-batch roasted beans, wholesale office supply, and espresso bar.</p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <a href="../business-details/BusinessDetails.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+                  <span data-design-text-token="label-md">View details</span>
+                </a>
+                <a href="../business-details/BusinessDetails.html#enquiry" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Enquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Business 5 -->
+          <article data-category="Studio" class="business-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden hover:border-light-primary hover:shadow-md transition-colors duration-state-change flex flex-col h-full">
+            <div class="relative h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnjBAqkqrh9mUANHoBIYjFNrQL3j28SYY4Ir5nnxMUCeY2qkx-Oj4t4ixcSyvYb-9xneEr59anw9iuV9pBnbVvHDGTcMLRwVohx3poW2HsBSkzhc9E5cv42oKarRKMwc_KtNkghgGRCPYmJaMmYY5N-XCv-T08IMqzWb96WVoxCwh5xkbVTGxrXDpB8cXyCAUFbESj2fFX2BKnJmeEd6zmMATmZOyJeIytPbo01g7_H83a8hfZ7yxA" alt="Cedar &amp; Clay Studio" class="w-full h-full object-cover" data-stitch-original-src="aa8e0f950a764b4c===../../images/pottery_studio.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Open now</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cedar &amp; Clay Studio</h2>
+                  <span class="inline-flex items-center gap-0.5 text-light-secondary font-label text-label-md shrink-0">
+                    <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="tabular-nums">4.7</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mb-2">Artisan Studio · 1.4 mi · Open now</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Handcrafted ceramics, custom dinnerware sets, and weekend workshops.</p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <a href="../business-details/BusinessDetails.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+                  <span data-design-text-token="label-md">View details</span>
+                </a>
+                <a href="../business-details/BusinessDetails.html#enquiry" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Enquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Business 6 -->
+          <article data-category="Bookshop" class="business-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden hover:border-light-primary hover:shadow-md transition-colors duration-state-change flex flex-col h-full">
+            <div class="relative h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpm-VVzUN7yUGXklEOJ8vHnsxAgZEEtEJc3ieA8w616JWqFB-NmfRMVnUmoNBZi-s62eWr34k7tPMLHGtzxY8YaHSjI44KuDoFOt40L6Jw7rXglroIgs5_qTMHgpQeoIXN6Ww46dLfy3CgfI6glaC4ZyitwL731Jvz2mrBH2scbNF9zsm0BVCjR7imwBBCYmckRyfahcWSHie9nF4KmPv1PS41hRzLtqy-tV42zOnJ6JjnUDJEK9e3OQ" alt="Linden Corner Books" class="w-full h-full object-cover" data-stitch-original-src="ddb502a682a39ca6===../../images/bookshop_corner.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm">Verified</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Linden Corner Books</h2>
+                  <span class="inline-flex items-center gap-0.5 text-light-secondary font-label text-label-md shrink-0">
+                    <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="tabular-nums">4.9</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mb-2">Bookshop · 1.6 mi · Open now</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Independent fiction, local history titles, and special book orders.</p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <a href="../business-details/BusinessDetails.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+                  <span data-design-text-token="label-md">View details</span>
+                </a>
+                <a href="../business-details/BusinessDetails.html#enquiry" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Enquire</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Public Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-10">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">NearNest</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Connecting neighbors with local shops and independent service providers. Sample showcase content only.
+          </p>
+        </div>
+        <div>
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface mb-3">Discover</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+            <li><a href="../explore/ExploreBusinesses.html" class="hover:text-light-primary">Explore local businesses</a></li>
+            <li><a href="../business-details/BusinessDetails.html" class="hover:text-light-primary">Featured storefront</a></li>
+            <li><a href="../customer-profile/CustomerProfile.html" class="hover:text-light-primary">Saved favourites</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface mb-3">For Vendors</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+            <li><a href="../vendor-register/VendorRegister.html" class="hover:text-light-primary">Register your shop</a></li>
+            <li><a href="../vendor-login/VendorLogin.html" class="hover:text-light-primary">Vendor sign in</a></li>
+            <li><a href="../vendor-dashboard/VendorDashboard.html" class="hover:text-light-primary">Vendor dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface mb-3">Platform</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+            <li><a href="../customer-login/CustomerLogin.html" class="hover:text-light-primary">Customer sign in</a></li>
+            <li><a href="../admin-dashboard/AdminDashboard.html" class="hover:text-light-primary">Admin console</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function filterExplore() {
+      var q = (document.getElementById('explore-search').value || '').toLowerCase();
+      var selectedCat = document.querySelector('input[name="cat"]:checked').value;
+      var cards = document.querySelectorAll('.business-card');
+      cards.forEach(function (card) {
+        var cat = card.getAttribute('data-category');
+        var text = card.innerText.toLowerCase();
+        var catMatch = selectedCat === 'all' || cat === selectedCat;
+        var qMatch = !q || text.indexOf(q) !== -1;
+        card.classList.toggle('hidden', !(catMatch && qMatch));
+      });
+    }
+    function resetFilters() {
+      document.getElementById('explore-search').value = '';
+      document.querySelector('input[name="cat"][value="all"]').checked = true;
+      filterExplore();
+    }
+  </script>
+
+
+</body></html>
