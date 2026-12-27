@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import defaultAvatarImg from '../assets/images/regenerated_image_1796282487940.jpg';
 import {
   FollowedShopsFeedSection,
   LoyaltyStampCardsTab,
@@ -485,7 +486,7 @@ export const CustomerProfilePage: React.FC = () => {
           <aside className="lg:col-span-4 bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
             <div className="flex items-center gap-4">
               <ResilientImage
-                src="/src/assets/images/regenerated_image_1796282487940.jpg"
+                src={defaultAvatarImg}
                 alt={name || sessionUser.name}
                 fallbackIcon="person"
                 className="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0"

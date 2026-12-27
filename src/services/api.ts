@@ -72,6 +72,10 @@ export function getAuthToken(): string | null {
   return inMemoryToken;
 }
 
+const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || '')
+  .trim()
+  .replace(/\/+$/, '');
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set('X-Requested-With', 'NearNest');
@@ -82,24 +86,34 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(path, {
+  const url = API_BASE_URL && path.startsWith('/api') ? `${API_BASE_URL}${path}` : path;
+  const res = await fetch(url, {
     ...init,
     headers,
-    credentials: 'same-origin',
+    credentials: API_BASE_URL ? 'include' : 'same-origin',
   });
 
   const text = await res.text();
+  const isHtmlResponse = /^\s*<!doctype html|^\s*<html/i.test(text);
   let data: any = {};
-  if (text) {
+  if (text && !isHtmlResponse) {
     try {
       data = JSON.parse(text);
     } catch {
       data = { error: text };
     }
+  } else if (isHtmlResponse && path.startsWith('/api')) {
+    data = {
+      error:
+        'Backend API is unreachable. Static hosts like GitHub Pages require VITE_API_BASE_URL pointing to a running NearNest server.',
+    };
   }
 
   if (!res.ok) {
     throw new Error(data?.error || `Request failed (${res.status})`);
+  }
+  if (isHtmlResponse && path.startsWith('/api')) {
+    throw new Error(data.error);
   }
   return data as T;
 }

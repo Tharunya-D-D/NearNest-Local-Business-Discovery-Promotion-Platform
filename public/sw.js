@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nearnest-shell-v1';
-const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/pwa-192x192.png'];
+const CACHE_NAME = 'nearnest-shell-v2';
+const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './pwa-192x192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -42,10 +42,10 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', clone)).catch(() => {});
+          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match('/index.html').then((cached) => cached || caches.match('/')))
+        .catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./')))
     );
     return;
   }

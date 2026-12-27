@@ -101,6 +101,33 @@ export function adminPathForSection(section: AdminSection): string {
   return section === 'overview' ? '/admin' : `/admin/${section}`;
 }
 
+function usesHashRouting(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (window.location.hostname.endsWith('.github.io')) return true;
+  if (window.location.protocol === 'file:') return true;
+  return import.meta.env.BASE_URL === './';
+}
+
+function updateBrowserRoute(nextPath: string, replace = false): void {
+  if (typeof window === 'undefined') return;
+  const cleanPath = nextPath.startsWith('/') ? nextPath : `/${nextPath}`;
+  if (usesHashRouting()) {
+    const nextHash = cleanPath === '/' ? '' : `#${cleanPath}`;
+    const target = `${window.location.pathname}${window.location.search}${nextHash}`;
+    if (replace) {
+      window.history.replaceState({}, '', target);
+    } else if (window.location.hash !== nextHash) {
+      window.history.pushState({}, '', target);
+    }
+    return;
+  }
+  if (replace) {
+    window.history.replaceState({}, '', cleanPath);
+  } else if (window.location.pathname !== cleanPath || window.location.hash) {
+    window.history.pushState({}, '', cleanPath);
+  }
+}
+
 export type CustomerDashboardTabIntent = 'orders' | 'addresses' | 'history' | 'favourites' | 'enquiries';
 
 interface NavigateOptions {
@@ -566,7 +593,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (resetToken && resetEmail) {
           setResetPasswordIntent({ email: resetEmail, token: resetToken });
           setRoute('customer-login');
-          window.history.replaceState({}, '', '/customer-login');
+          updateBrowserRoute('/customer-login', true);
         }
 
         const storedIntendedRole = readAndClearOAuthIntendedRole();
@@ -593,7 +620,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               : decodeURIComponent(String(oauthErrorDesc || 'Google sign-in could not be completed.'))
           );
           const loginRoute: PageRoute = intendedRole === 'vendor' ? 'vendor-login' : 'customer-login';
-          window.history.replaceState({}, '', `/${loginRoute}`);
+          updateBrowserRoute(`/${loginRoute}`, true);
           setRoute(loginRoute);
           await refreshAuth();
           return;
@@ -663,14 +690,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 : 'customer-profile';
             const nextPath =
               nextRoute === 'admin-dashboard' ? '/admin' : `/${nextRoute}`;
-            window.history.replaceState({}, '', nextPath);
+            updateBrowserRoute(nextPath, true);
             setRoute(nextRoute);
             setAuthLoading(false);
             return;
           } catch (err: any) {
             setOauthNotice(err?.message || 'Google sign-in could not be completed.');
             const loginRoute: PageRoute = intendedRole === 'vendor' ? 'vendor-login' : 'customer-login';
-            window.history.replaceState({}, '', `/${loginRoute}`);
+            updateBrowserRoute(`/${loginRoute}`, true);
             setRoute(loginRoute);
           }
         }
@@ -754,9 +781,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         nextPath = `/${nextRoute}`;
       }
 
-      if (window.location.pathname !== nextPath || window.location.hash) {
-        window.history.pushState({}, '', nextPath);
-      }
+      updateBrowserRoute(nextPath, false);
       if (nextRoute === 'admin-dashboard') {
         setAdminSection(targetAdminSection);
       }
@@ -772,9 +797,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setAdminSection(section);
     setRoute('admin-dashboard');
     const nextPath = adminPathForSection(section);
-    if (window.location.pathname !== nextPath || window.location.hash) {
-      window.history.pushState({}, '', nextPath);
-    }
+    updateBrowserRoute(nextPath, false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
