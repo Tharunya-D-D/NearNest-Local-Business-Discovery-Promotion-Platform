@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { getAuthToken } from '../services/api';
+import { getAuthToken, isCrossOriginApi, resolveApiUrl } from '../services/api';
 
 export type RealtimeConnectionState = 'offline' | 'connecting' | 'live' | 'reconnecting';
 
@@ -39,10 +39,12 @@ export function sendBrowserNotification(title: string, body: string): void {
   if (typeof window === 'undefined' || !('Notification' in window)) return;
   if (!getBrowserNotificationsEnabled() || Notification.permission !== 'granted') return;
   try {
+    const base = import.meta.env.BASE_URL || '/';
+    const iconUrl = base.endsWith('/') ? `${base}icon.svg` : `${base}/icon.svg`;
     new Notification(title, {
       body,
-      icon: '/icon.svg',
-      badge: '/icon.svg',
+      icon: iconUrl,
+      badge: iconUrl,
     });
   } catch {
     // ignore environments where Notification constructor is restricted
@@ -97,11 +99,20 @@ export function useRealtimeEvents({
         headers.Authorization = `Bearer ${token}`;
       }
 
+      const isStaticGithubPagesWithoutApi =
+        typeof window !== 'undefined' &&
+        window.location.hostname.endsWith('.github.io') &&
+        !isCrossOriginApi();
+      if (isStaticGithubPagesWithoutApi) {
+        setState('offline');
+        return;
+      }
+
       try {
-        const res = await fetch('/api/events/stream', {
+        const res = await fetch(resolveApiUrl('/api/events/stream'), {
           method: 'GET',
           headers,
-          credentials: 'same-origin',
+          credentials: isCrossOriginApi() ? 'include' : 'same-origin',
           cache: 'no-store',
           signal: abortCtrl.signal,
         });

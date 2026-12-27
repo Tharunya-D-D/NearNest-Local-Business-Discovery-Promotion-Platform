@@ -78,10 +78,18 @@ const rawApiBase = String(import.meta.env.VITE_API_BASE_URL || '')
 const supaBaseUrl = String(import.meta.env.VITE_SUPABASE_URL || '')
   .trim()
   .replace(/\/+$/, '');
-const API_BASE_URL =
+export const API_BASE_URL =
   /^https?:\/\/[^/\s]+/i.test(rawApiBase) && rawApiBase !== supaBaseUrl
     ? rawApiBase
     : '';
+
+export function isCrossOriginApi(): boolean {
+  return Boolean(API_BASE_URL);
+}
+
+export function resolveApiUrl(path: string): string {
+  return API_BASE_URL && path.startsWith('/api') ? `${API_BASE_URL}${path}` : path;
+}
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
@@ -93,11 +101,11 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json');
   }
 
-  const url = API_BASE_URL && path.startsWith('/api') ? `${API_BASE_URL}${path}` : path;
+  const url = resolveApiUrl(path);
   const res = await fetch(url, {
     ...init,
     headers,
-    credentials: API_BASE_URL ? 'include' : 'same-origin',
+    credentials: isCrossOriginApi() ? 'include' : 'same-origin',
   });
 
   const text = await res.text();
@@ -1274,9 +1282,9 @@ export const api = {
       headers.set('Authorization', `Bearer ${inMemoryToken}`);
     }
 
-    const res = await fetch(`/api/admin/data-quality/export${qs ? `?${qs}` : ''}`, {
+    const res = await fetch(resolveApiUrl(`/api/admin/data-quality/export${qs ? `?${qs}` : ''}`), {
       headers,
-      credentials: 'same-origin',
+      credentials: isCrossOriginApi() ? 'include' : 'same-origin',
     });
     if (!res.ok) {
       const errText = await res.text().catch(() => '');
